@@ -274,34 +274,6 @@
         <div class="nq-date" id="nqDate">—</div>
       </section>
 
-      <section class="countdown" aria-label="MES期货下一个关键时间">
-        <div>
-          <div class="cd-label">MES期货下一个关键时间</div>
-          <div class="cd-name" id="nextName">—</div>
-        </div>
-        <div class="cd-time">
-          <div class="cd-num mono" id="nextCd">--:--:--</div>
-          <div class="cd-at" id="nextAt">—</div>
-        </div>
-      </section>
-
-      <section class="hero" style="margin-top:14px" aria-label="美国中部时间">
-        <div class="hero-label">美国中部时间 · CHICAGO / CENTRAL TIME</div>
-        <div class="hero-clock mono"><span id="ctClock">--:--:--</span></div>
-        <div class="hero-date" id="ctDate">—</div>
-        <div class="hero-grid">
-          <div class="hero-cell">
-            <div class="k">中国时间 · 北京</div>
-            <div class="v mono" id="cnClock">--:--:--</div>
-            <div class="s" id="cnDate">—</div>
-          </div>
-          <div class="hero-cell">
-            <div class="k">时差</div>
-            <div class="v" id="diffText">—</div>
-            <div class="s">下面所有时间都同时写了美中时间和中国时间，不用自己换算</div>
-          </div>
-        </div>
-      </section>
 
       <h2>MES期货：一个交易日的时间表</h2>
       <p class="sub">MES期货的一天从下午 5 点开市开始，到第二天下午 4 点收市结束。中间每天下午 4 点到 5 点停盘 1 小时结算。下面按先后顺序排，时间都是当天这一轮的。</p>
@@ -622,18 +594,7 @@
           var offLabel = tzOffsetLabel(now, TZ);
 
           // hero clocks
-          document.getElementById("ctClock").textContent = fmtHMS(ct.hour, ct.minute, ct.second);
-          document.getElementById("ctDate").textContent =
-            ct.year+"年"+ct.month+"月"+ct.day+"日 · "+WEEK[ct.weekday]+" · 芝加哥"+(abbr?(" · "+abbr+" "+offLabel):(" · "+offLabel));
           var cn = partsIn(CNTZ, now);
-          document.getElementById("cnClock").textContent = fmtHMS(cn.hour, cn.minute, cn.second);
-          document.getElementById("cnDate").textContent =
-            cn.year+"年"+cn.month+"月"+cn.day+"日 · "+WEEK[cn.weekday]+" · 北京时间 UTC+8";
-          var diffH = shift/60;
-          var diffText = diffH===0 ? "和美中时间一样" :
-            (diffH>0 ? "中国比美中快 "+(Number.isInteger(diffH)?diffH:diffH.toFixed(1))+" 小时"
-                     : "中国比美中慢 "+(Number.isInteger(-diffH)?-diffH:(-diffH).toFixed(1))+" 小时");
-          document.getElementById("diffText").textContent = diffText;
           document.getElementById("tzDiffLine").textContent =
             "中国时间比美中" + fmtAheadHours(shift) + "，比美东" + fmtAheadHours(etShift) + "。";
 
@@ -666,12 +627,8 @@
           if(next){
             var remainSec = next.remainMin*60 - (ct.second - ct.second); // remainMin already includes seconds fraction
             remainSec = next.remainMin*60;
-            document.getElementById("nextName").textContent = next.ev.name;
-            document.getElementById("nextCd").textContent = fmtCountdown(remainSec);
             var locN = ctEventToLocal(next.ev.mins, shift);
             var dayLabel = next.dayOffset===0 ? "今天" : (next.dayOffset===1 ? "明天" : WEEK[next.weekday]);
-            document.getElementById("nextAt").textContent =
-              dayLabel + " 美中 " + fmtHM(next.ev.mins) + " · 中国 " + locN.text + locN.label + " · 闹钟 " + fmtHM(next.ev.alarmMins) + " 响";
             // widget
             document.getElementById("wNext").innerHTML = "下一个：<strong>"+next.ev.short+"</strong> · 美中 "+fmtHM(next.ev.mins);
             document.getElementById("wCd").textContent = "倒计时 " + fmtCountdown(remainSec);
