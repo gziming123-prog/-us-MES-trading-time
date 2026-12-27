@@ -256,8 +256,7 @@
 
       <a class="nq-strip" href="#spx" aria-label="跳到标普500交易时间">
         <span class="dot" id="topNqDot"></span>
-        <span><strong>标普500交易时间</strong> · <span id="topNqText">正在读取…</span></span>
-        <span class="go">查看 ↓</span>
+        <span><strong>标普500交易时间</strong> · 周一到周五<br /><span id="topNqText">正在读取…</span></span>
       </a>
 
       <section class="nq-card" id="spx" aria-label="标普500交易时间">
@@ -662,7 +661,7 @@
           var ptOpen = ctEventToLocal(570, etToPt), ptClose = ctEventToLocal(960, etToPt);
           var ctOpen = ctEventToLocal(570, etToCt), ctClose = ctEventToLocal(960, etToCt);
           var cnOpen = ctEventToLocal(570, etShift), cnClose = ctEventToLocal(960, etShift);
-          document.getElementById("topNqText").textContent = "周一到周五美东 9:30–16:00 · 洛杉矶 " + ptOpen.text + "–" + ptClose.text + " · 美中 " + ctOpen.text + "–" + ctClose.text + " · 中国 " + cnOpen.text + cnOpen.label + "–" + cnClose.text + cnClose.label;
+          document.getElementById("topNqText").textContent = "NEW YORK 9:30–16:00 · CHICAGO " + ctOpen.text + "–" + ctClose.text + " · LOS ANGELES " + ptOpen.text + "–" + ptClose.text + " · BEIJING " + cnOpen.text + cnOpen.label + "–" + cnClose.text + cnClose.label;
 
           // alarm check: fire when within the alarm minute and not fired
           var dateKey = ct.year+"-"+ct.month+"-"+ct.day;
