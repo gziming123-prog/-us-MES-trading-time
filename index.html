@@ -275,10 +275,8 @@
       </section>
 
 
-      <h2>MES期货：一个交易日的时间表</h2>
-      <p class="sub">MES期货的一天从下午 5 点开市开始，到第二天下午 4 点收市结束。中间每天下午 4 点到 5 点停盘 1 小时结算。下面按先后顺序排，时间都是当天这一轮的。</p>
-      <p class="tz-diff-line" id="tzDiffLine">中国时间比美中快 14 小时，比美东快 13 小时。</p>
-      <p class="tz-diff-small">上面是今天的时差。美国实行夏令时时，这两个数字会各少 1 小时；页面会自动更新，不用手动改。</p>
+      <h2>MES 标普期货：一个交易日的时间表</h2>
+      <p class="sub">MES 是标普500微型期货（Micro E-mini S&amp;P 500），最小跳动 0.25 点，一跳 = 1.25 美元/手（1 个点 = 5 美元/手）。</p>
 
       <div class="timeline" id="timeline"></div>
 
@@ -595,8 +593,6 @@
 
           // hero clocks
           var cn = partsIn(CNTZ, now);
-          document.getElementById("tzDiffLine").textContent =
-            "中国时间比美中" + fmtAheadHours(shift) + "，比美东" + fmtAheadHours(etShift) + "。";
 
           // status
           var st = statusFor(ct);
