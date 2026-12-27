@@ -23,7 +23,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>美中时间 · 期货与纳斯达克交易时间</title>
+    <title>美中时间 · MES期货与标普500交易时间</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -91,7 +91,7 @@
       .nq-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--green);border-radius:var(--radius-md);padding:12px 16px;margin-bottom:14px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.5}
       .nq-strip strong{font-weight:900}
       .nq-strip .go{margin-left:auto;font-weight:700;color:var(--green);white-space:nowrap}
-      #nasdaq{scroll-margin-top:16px}
+      #spx{scroll-margin-top:16px}
 
       .hero{
         background:var(--dark-panel);color:var(--dark-panel-ink);
@@ -255,16 +255,16 @@
         <span class="tz-note" id="tzNote"></span>
       </div>
 
-      <a class="nq-strip" href="#nasdaq" aria-label="跳到纳斯达克交易时间">
+      <a class="nq-strip" href="#spx" aria-label="跳到标普500交易时间">
         <span class="dot" id="topNqDot"></span>
-        <span><strong>纳斯达克交易时间</strong> · <span id="topNqText">正在读取…</span></span>
+        <span><strong>标普500交易时间</strong> · <span id="topNqText">正在读取…</span></span>
         <span class="go">查看 ↓</span>
       </a>
 
-      <h2 id="nasdaq">纳斯达克交易时间</h2>
-      <p class="sub">纳斯达克按美国东部时间（纽约）开收市：周一到周五 9:30 开盘、16:00 收盘。下面同时换算成洛杉矶时间、美中时间和中国时间，不用自己算。</p>
+      <h2 id="spx">标普500交易时间</h2>
+      <p class="sub">标普500按美国东部时间（纽约）开收市：周一到周五 9:30 开盘、16:00 收盘。下面同时换算成洛杉矶时间、美中时间和中国时间，不用自己算。</p>
 
-      <section class="nq-card" aria-label="纳斯达克交易时间">
+      <section class="nq-card" aria-label="标普500交易时间">
         <div class="nq-head">
           <span class="status-pill"><span class="dot" id="nqDot"></span><span id="nqStatus">正在读取时间…</span></span>
           <span class="tz-note" id="nqTzNote"></span>
@@ -286,7 +286,7 @@
         </div>
         <div class="nq-next">
           <div>
-            <div class="cd-label">下一个纳指关键时间</div>
+            <div class="cd-label">下一个标普关键时间</div>
             <div class="cd-name" id="nqNextName">—</div>
           </div>
           <div class="cd-time">
@@ -294,12 +294,12 @@
             <div class="cd-at" id="nqNextAt">—</div>
           </div>
         </div>
-        <p class="nq-note">盘前交易 4:00–9:30、盘后交易 16:00–20:00（均为美东时间），状态里会标出来。美国节假日纳斯达克休市，这个页面没算节假日，节假日当天状态会显示不准。</p>
+        <p class="nq-note">盘前交易 4:00–9:30、盘后交易 16:00–20:00（均为美东时间），状态里会标出来。美国节假日标普500休市，这个页面没算节假日，节假日当天状态会显示不准。</p>
       </section>
 
-      <section class="countdown" aria-label="期货下一个关键时间">
+      <section class="countdown" aria-label="MES期货下一个关键时间">
         <div>
-          <div class="cd-label">期货下一个关键时间</div>
+          <div class="cd-label">MES期货下一个关键时间</div>
           <div class="cd-name" id="nextName">—</div>
         </div>
         <div class="cd-time">
@@ -326,8 +326,8 @@
         </div>
       </section>
 
-      <h2>期货：一个交易日的时间表</h2>
-      <p class="sub">期货的一天从下午 5 点开市开始，到第二天下午 4 点收市结束。中间每天下午 4 点到 5 点停盘 1 小时结算。下面按先后顺序排，时间都是当天这一轮的。</p>
+      <h2>MES期货：一个交易日的时间表</h2>
+      <p class="sub">MES期货的一天从下午 5 点开市开始，到第二天下午 4 点收市结束。中间每天下午 4 点到 5 点停盘 1 小时结算。下面按先后顺序排，时间都是当天这一轮的。</p>
       <p class="tz-diff-line" id="tzDiffLine">中国时间比美中快 14 小时，比美东快 13 小时。</p>
       <p class="tz-diff-small">上面是今天的时差。美国实行夏令时时，这两个数字会各少 1 小时；页面会自动更新，不用手动改。</p>
 
@@ -372,7 +372,7 @@
         <p>每天 16:00 到 17:00 停盘 1 小时是结算时间，交易所算当天的盈亏。周日 17:00 开市，周五 16:00 收市，周六全天休市。</p>
       </div>
 
-      <p class="foot">期货时间按芝加哥时区（America/Chicago）自动算夏令时：夏天 CDT（UTC−5），冬天 CST（UTC−6）。纳斯达克按纽约时区（America/New_York）：夏天 EDT（UTC−4），冬天 EST（UTC−5）。页面都会自动切换，不用手动改。中国时间按北京时间（UTC+8），没有夏令时。<br />保证金的具体金额会变，以你账户里实时显示的为准。</p>
+      <p class="foot">MES期货时间按芝加哥时区（America/Chicago）自动算夏令时：夏天 CDT（UTC−5），冬天 CST（UTC−6）。标普500按纽约时区（America/New_York）：夏天 EDT（UTC−4），冬天 EST（UTC−5）。页面都会自动切换，不用手动改。中国时间按北京时间（UTC+8），没有夏令时。<br />保证金的具体金额会变，以你账户里实时显示的为准。</p>
     </main>
 
     <!-- alarm overlay -->
@@ -480,18 +480,18 @@
         // Nasdaq (Eastern Time): regular session Mon-Fri 9:30-16:00, pre 4:00-9:30, post 16:00-20:00
         function nasdaqStatus(et){
           var mins = et.hour*60+et.minute, wd = et.weekday;
-          if(wd===0 || wd===6) return {code:"off", text:"纳指休市（周末）", cls:"off", short:"休市"};
-          if(mins>=570 && mins<960) return {code:"on", text:"纳指交易中", cls:"on", short:"交易中"};
-          if(mins>=240 && mins<570) return {code:"pre", text:"纳指盘前交易", cls:"halt", short:"盘前"};
-          if(mins>=960 && mins<1200) return {code:"post", text:"纳指盘后交易", cls:"halt", short:"盘后"};
-          return {code:"off", text:"纳指休市", cls:"off", short:"休市"};
+          if(wd===0 || wd===6) return {code:"off", text:"标普休市（周末）", cls:"off", short:"休市"};
+          if(mins>=570 && mins<960) return {code:"on", text:"标普交易中", cls:"on", short:"交易中"};
+          if(mins>=240 && mins<570) return {code:"pre", text:"标普盘前时段", cls:"halt", short:"盘前"};
+          if(mins>=960 && mins<1200) return {code:"post", text:"标普盘后时段", cls:"halt", short:"盘后"};
+          return {code:"off", text:"标普休市", cls:"off", short:"休市"};
         }
         function nextNasdaq(et){
           var nowMins = et.hour*60+et.minute + et.second/60;
           for(var d=0; d<5; d++){
             var wd = (et.weekday + d)%7;
             if(wd===0 || wd===6) continue;
-            var cands = [{name:"纳斯达克开盘", mins:570}, {name:"纳斯达克收盘", mins:960}];
+            var cands = [{name:"标普500开盘", mins:570}, {name:"标普500收盘", mins:960}];
             for(var i=0; i<cands.length; i++){
               var remain = d*1440 + cands[i].mins - nowMins;
               if(remain > -0.02) return {name:cands[i].name, mins:cands[i].mins, dayOffset:d, weekday:wd, remainMin:remain};
@@ -740,7 +740,7 @@
             document.getElementById("nqNextAt").textContent =
               dayLabelNQ + " 美东 " + fmtHM(nqNext.mins) + " · 洛杉矶 " + ptNQ.text + ptNQ.label + " · 美中 " + ctNQ.text + ctNQ.label + " · 中国 " + locNQ.text + locNQ.label;
           }
-          document.getElementById("wNq").textContent = "纳指" + nqSt.short + " · 美东 " + pad(et.hour)+":"+pad(et.minute);
+          document.getElementById("wNq").textContent = "标普" + nqSt.short + " · 美东 " + pad(et.hour)+":"+pad(et.minute);
           document.getElementById("topNqDot").className = "dot " + nqSt.cls;
           var ptOpen = ctEventToLocal(570, etToPt), ptClose = ctEventToLocal(960, etToPt);
           var ctOpen = ctEventToLocal(570, etToCt), ctClose = ctEventToLocal(960, etToCt);
