@@ -563,7 +563,7 @@
           var div = document.createElement("div");
           div.className="ev"; div.id="row-"+r.key;
           div.innerHTML =
-            '<div class="ev-time"><div class="ct mono"></div><div class="local"></div></div>'+
+            '<div class="ev-time"><div class="ct mono"></div></div>'+
             '<div class="ev-body"><div class="ev-title"></div><div class="ev-desc"></div><span class="ev-alarm"></span></div>';
           div.querySelector(".ev-title").textContent = r.title;
           div.querySelector(".ev-desc").textContent = r.desc;
@@ -605,7 +605,6 @@
             var row = document.getElementById("row-"+r.key);
             var loc = ctEventToLocal(r.ctMins, shift);
             row.querySelector(".ct").textContent = fmtHM(r.ctMins) + " CHICAGO";
-            row.querySelector(".local").innerHTML = "中国 " + loc.text + loc.label;
             var instToday = up.list.filter(function(x){ return x.dayOffset===0 && x.ev.key===r.key; })[0];
             var titleEl = row.querySelector(".ev-title");
             titleEl.querySelectorAll(".tag").forEach(function(t){ t.remove(); });
