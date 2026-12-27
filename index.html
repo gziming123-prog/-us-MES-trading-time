@@ -250,10 +250,6 @@
 
     <!-- ============ APP ============ -->
     <main class="app">
-      <div class="status-row">
-        <span class="status-pill"><span class="dot" id="statusDot"></span><span id="statusText">正在读取时间…</span></span>
-        <span class="tz-note" id="tzNote"></span>
-      </div>
 
       <a class="nq-strip" href="#spx" aria-label="跳到标普500交易时间">
         <span class="dot" id="topNqDot"></span>
@@ -261,10 +257,7 @@
         <span class="go">查看 ↓</span>
       </a>
 
-      <h2 id="spx">标普500交易时间</h2>
-      <p class="sub">标普500按美国东部时间（纽约）开收市：周一到周五 9:30 开盘、16:00 收盘。下面同时换算成洛杉矶时间、美中时间和中国时间，不用自己算。</p>
-
-      <section class="nq-card" aria-label="标普500交易时间">
+      <section class="nq-card" id="spx" aria-label="标普500交易时间">
         <div class="nq-head">
           <span class="status-pill"><span class="dot" id="nqDot"></span><span id="nqStatus">正在读取时间…</span></span>
           <span class="tz-note" id="nqTzNote"></span>
@@ -272,29 +265,6 @@
         <div class="nq-label">美国东部时间 · NEW YORK / EASTERN TIME</div>
         <div class="nq-clock mono" id="nqClock">--:--:--</div>
         <div class="nq-date" id="nqDate">—</div>
-        <div class="nq-grid">
-          <div class="nq-cell">
-            <div class="k">开盘</div>
-            <div class="v mono">9:30</div>
-            <div class="s" id="nqOpenConv">—</div>
-          </div>
-          <div class="nq-cell">
-            <div class="k">收盘</div>
-            <div class="v mono">16:00</div>
-            <div class="s" id="nqCloseConv">—</div>
-          </div>
-        </div>
-        <div class="nq-next">
-          <div>
-            <div class="cd-label">下一个标普关键时间</div>
-            <div class="cd-name" id="nqNextName">—</div>
-          </div>
-          <div class="cd-time">
-            <div class="cd-num mono" id="nqNextCd">--:--:--</div>
-            <div class="cd-at" id="nqNextAt">—</div>
-          </div>
-        </div>
-        <p class="nq-note">盘前交易 4:00–9:30、盘后交易 16:00–20:00（均为美东时间），状态里会标出来。美国节假日标普500休市，这个页面没算节假日，节假日当天状态会显示不准。</p>
       </section>
 
       <section class="countdown" aria-label="MES期货下一个关键时间">
@@ -659,13 +629,9 @@
           document.getElementById("diffText").textContent = diffText;
           document.getElementById("tzDiffLine").textContent =
             "中国时间比美中" + fmtAheadHours(shift) + "，比美东" + fmtAheadHours(etShift) + "。";
-          document.getElementById("tzNote").textContent = "芝加哥时区自动算夏令时，现在是 " + (abbr||offLabel);
 
           // status
           var st = statusFor(ct);
-          var dot = document.getElementById("statusDot");
-          dot.className = "dot " + st.cls;
-          document.getElementById("statusText").textContent = st.text;
 
           // upcoming
           var up = upcomingEvents(now);
@@ -727,27 +693,12 @@
             var ptc = ctEventToLocal(etMins, etToPt);
             return "美东时间 · 洛杉矶 " + ptc.text + ptc.label + " · 美中 " + ctc.text + ctc.label + " · 中国 " + loc.text + loc.label;
           }
-          document.getElementById("nqOpenConv").textContent = nqConvText(570);
-          document.getElementById("nqCloseConv").textContent = nqConvText(960);
-          var nqNext = nextNasdaq(et);
-          if(nqNext){
-            document.getElementById("nqNextName").textContent = nqNext.name;
-            document.getElementById("nqNextCd").textContent = fmtCountdown(nqNext.remainMin*60);
-            var locNQ = ctEventToLocal(nqNext.mins, etShift);
-            var ctNQ = ctEventToLocal(nqNext.mins, etToCt);
-            var ptNQ = ctEventToLocal(nqNext.mins, etToPt);
-            var dayLabelNQ = nqNext.dayOffset===0 ? "今天" : (nqNext.dayOffset===1 ? "明天" : WEEK[nqNext.weekday]);
-            document.getElementById("nqNextAt").textContent =
-              dayLabelNQ + " 美东 " + fmtHM(nqNext.mins) + " · 洛杉矶 " + ptNQ.text + ptNQ.label + " · 美中 " + ctNQ.text + ctNQ.label + " · 中国 " + locNQ.text + locNQ.label;
-          }
           document.getElementById("wNq").textContent = "标普" + nqSt.short + " · 美东 " + pad(et.hour)+":"+pad(et.minute);
           document.getElementById("topNqDot").className = "dot " + nqSt.cls;
           var ptOpen = ctEventToLocal(570, etToPt), ptClose = ctEventToLocal(960, etToPt);
           var ctOpen = ctEventToLocal(570, etToCt), ctClose = ctEventToLocal(960, etToCt);
           var cnOpen = ctEventToLocal(570, etShift), cnClose = ctEventToLocal(960, etShift);
-          document.getElementById("topNqText").textContent = nqSt.text + " · 美东 " + pad(et.hour)+":"+pad(et.minute)+":"+pad(et.second) +
-            " · 周一到周五开盘 美东 9:30 / 洛杉矶 " + ptOpen.text + " / 美中 " + ctOpen.text + " / 中国 " + cnOpen.text + cnOpen.label +
-            "，收盘 美东 16:00 / 洛杉矶 " + ptClose.text + " / 美中 " + ctClose.text + " / 中国 " + cnClose.text + cnClose.label;
+          document.getElementById("topNqText").textContent = "周一到周五美东 9:30–16:00 · 洛杉矶 " + ptOpen.text + "–" + ptClose.text + " · 美中 " + ctOpen.text + "–" + ctClose.text + " · 中国 " + cnOpen.text + cnOpen.label + "–" + cnClose.text + cnClose.label;
 
           // alarm check: fire when within the alarm minute and not fired
           var dateKey = ct.year+"-"+ct.month+"-"+ct.day;
