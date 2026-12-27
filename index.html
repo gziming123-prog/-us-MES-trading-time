@@ -149,7 +149,7 @@
       }
       .ev.is-next{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
       .ev.is-past{opacity:.55}
-      .ev-time{flex:none;width:118px}
+      .ev-time{flex:none;width:205px}
       .ev-time .ct{font-size:24px;font-weight:700;line-height:1.1}
       .ev-time .local{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
       .ev-body{flex:1;min-width:0}
@@ -604,8 +604,8 @@
           ROWS.forEach(function(r){
             var row = document.getElementById("row-"+r.key);
             var loc = ctEventToLocal(r.ctMins, shift);
-            row.querySelector(".ct").textContent = fmtHM(r.ctMins);
-            row.querySelector(".local").innerHTML = "美中时间<br />中国 " + loc.text + loc.label;
+            row.querySelector(".ct").textContent = fmtHM(r.ctMins) + " CHICAGO";
+            row.querySelector(".local").innerHTML = "中国 " + loc.text + loc.label;
             var instToday = up.list.filter(function(x){ return x.dayOffset===0 && x.ev.key===r.key; })[0];
             var titleEl = row.querySelector(".ev-title");
             titleEl.querySelectorAll(".tag").forEach(function(t){ t.remove(); });
