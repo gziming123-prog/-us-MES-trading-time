@@ -122,6 +122,9 @@
       .nq-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 22px}
       .nq-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
       .nq-label{font-size:clamp(30px,7vw,46px);line-height:1.05;font-weight:700;letter-spacing:-0.02em;color:var(--ink);margin:2px 0}
+      .city-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 2px}
+      .city{text-align:center;min-width:0}
+      .city .nq-clock,.city .nq-label{font-size:clamp(18px,4vw,30px)}
       .nq-clock{font-size:clamp(30px,7vw,46px);line-height:1.05;font-weight:700;margin:4px 0 2px}
       .nq-date{font-size:15px;color:var(--muted)}
       .nq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
@@ -262,8 +265,12 @@
           <span class="status-pill"><span class="dot" id="nqDot"></span><span id="nqStatus">正在读取时间…</span></span>
           <span class="tz-note" id="nqTzNote"></span>
         </div>
-        <div class="nq-clock mono" id="nqClock">--:--:--</div>
-        <div class="nq-label">美国东部时间 · NEW YORK</div>
+        <div class="city-row">
+          <div class="city"><div class="nq-clock mono" id="nqClock">--:--:--</div><div class="nq-label">NEW YORK</div></div>
+          <div class="city"><div class="nq-clock mono" id="cityChi">--:--:--</div><div class="nq-label">CHICAGO</div></div>
+          <div class="city"><div class="nq-clock mono" id="cityLa">--:--:--</div><div class="nq-label">LOS ANGELES</div></div>
+          <div class="city"><div class="nq-clock mono" id="cityBj">--:--:--</div><div class="nq-label">BEIJING</div></div>
+        </div>
         <div class="nq-date" id="nqDate">—</div>
       </section>
 
@@ -683,6 +690,10 @@
           document.getElementById("nqStatus").textContent = nqSt.text;
           document.getElementById("nqTzNote").textContent = "纽约时区自动算夏令时，现在是 " + (etAbbr || etOff);
           document.getElementById("nqClock").textContent = fmtHMS(et.hour, et.minute, et.second);
+          document.getElementById("cityChi").textContent = fmtHMS(ct.hour, ct.minute, ct.second);
+          var pt = partsIn(PTZ, now);
+          document.getElementById("cityLa").textContent = fmtHMS(pt.hour, pt.minute, pt.second);
+          document.getElementById("cityBj").textContent = fmtHMS(cn.hour, cn.minute, cn.second);
           document.getElementById("nqDate").textContent =
             et.year+"年"+et.month+"月"+et.day+"日 · "+WEEK[et.weekday]+" · 纽约"+(etAbbr?(" · "+etAbbr+" "+etOff):(" · "+etOff));
           var etToCt = etShift - shift; // minutes to add to an ET wall time to get CT wall time
